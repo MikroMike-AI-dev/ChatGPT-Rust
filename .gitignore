@@ -1,0 +1,8 @@
+/target/
+# Never commit locally generated inventory or verification data.
+/local-data/
+/reports/
+*.jsonl
+*.7z
+*.tar
+*.zip

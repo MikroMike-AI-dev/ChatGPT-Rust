@@ -1,0 +1,32 @@
+name: Backup index CI
+
+on:
+  push:
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "tools/mikromike-backup-index/**"
+      - ".github/workflows/backup-index-ci.yml"
+  pull_request:
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "tools/mikromike-backup-index/**"
+      - ".github/workflows/backup-index-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo +stable test --workspace --all-targets
+      - run: cargo +stable run -p mikromike-backup-index -- --help
